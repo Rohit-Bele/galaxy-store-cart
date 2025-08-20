@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<div class="container">
+    <div class="product-card1">
+        <% if (product && product.image) { %>
+            <img src="<%= product.image %>" alt="<%= product.name %>">
+        <% } %>
+        
+        <% if (product) { %>
+            <h2><%= product.name %></h2>
+            <p><strong>Price:</strong> $<%= product.price %></p>
+            <p><%= product.description %></p>
+            <div class="btn-group">
+                <a href="/products/<%= product._id %>/edit" class="btn">Edit</a>
+
+                <form class="btn" action="/products/<%= product._id %>?_method=DELETE" method="post">
+                    <button type="submit" class="btn">Delete</button>
+                </form>
+            </div>
+        <% } else { %>
+            <p>Product not found</p>
+        <% } %>
+    </div>
+</div>
+<%- include('partials/footer') %>
